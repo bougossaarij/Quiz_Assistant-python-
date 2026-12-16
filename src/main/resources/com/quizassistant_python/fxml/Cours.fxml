@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.quizassistant_python.controller.CoursController"
+      styleClass="cours-root" prefHeight="600.0" prefWidth="900.0"
+      stylesheets="@../css/style.css">
+
+    <VBox styleClass="cours-sidebar" spacing="16">
+        <padding><Insets top="24" right="14" bottom="24" left="14"/></padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="8" styleClass="sidebar-header-box">
+            <padding><Insets bottom="10"/></padding>
+            <Label text="&#xE8F1;" style="-fx-text-fill: #64748B;">
+                <font><Font name="Segoe MDL2 Assets" size="16.0"/></font>
+            </Label>
+            <Label text="Chapitres" styleClass="sidebar-title"/>
+        </HBox>
+
+        <ListView fx:id="chapitresList" styleClass="chapitre-list" VBox.vgrow="ALWAYS"/>
+    </VBox>
+
+    <ScrollPane fitToWidth="true" HBox.hgrow="ALWAYS" styleClass="cours-scroll">
+        <VBox styleClass="cours-content-wrapper" spacing="24">
+            <padding><Insets top="36" right="48" bottom="36" left="48"/></padding>
+
+            <VBox styleClass="cours-content-card" spacing="24">
+                <VBox spacing="6">
+                    <Label fx:id="lessonTitle" styleClass="lesson-title"/>
+                    <Label fx:id="lessonSubtitle" styleClass="lesson-subtitle" wrapText="true"/>
+                </VBox>
+
+                <VBox fx:id="lessonBody" spacing="16" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

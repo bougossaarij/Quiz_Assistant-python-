@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.quizassistant_python.controller.ChatBotController"
+      spacing="0" styleClass="chat-root" VBox.vgrow="ALWAYS"
+      stylesheets="@../css/style.css">
+
+    <HBox styleClass="chat-header" alignment="CENTER_LEFT" spacing="12">
+        <Label text="&#xE99A;" style="-fx-text-fill: #4F46E5;">
+            <font><Font name="Segoe MDL2 Assets" size="26.0"/></font>
+        </Label>
+        <VBox spacing="2">
+            <Label text="Assistant IA — Python" styleClass="chat-header-title"/>
+            <Label text="En ligne • Posez vos questions sur Python" styleClass="chat-header-status"/>
+        </VBox>
+    </HBox>
+
+    <HBox styleClass="suggestions-bar" spacing="10" alignment="CENTER_LEFT">
+        <Button text="Explique les listes comprehension" styleClass="suggestion-chip"/>
+        <Button text="C'est quoi un décorateur ?" styleClass="suggestion-chip"/>
+        <Button text="Aide-moi à corriger un bug" styleClass="suggestion-chip"/>
+    </HBox>
+
+    <VBox VBox.vgrow="ALWAYS" styleClass="chat-body-card">
+        <ListView fx:id="messagesListView" styleClass="chat-listview" VBox.vgrow="ALWAYS"/>
+
+        <Label fx:id="labelTyping" text="&#xE895; L'assistant réfléchit..."
+               styleClass="typing-indicator" visible="false" managed="false">
+            <font><Font name="Segoe MDL2 Assets" size="13.0"/></font>
+            <VBox.margin><Insets top="8" bottom="4"/></VBox.margin>
+        </Label>
+    </VBox>
+
+    <HBox styleClass="chat-input-area chat-card-footer" alignment="CENTER" spacing="10">
+        <TextField fx:id="inputField" styleClass="chat-input"
+                   promptText="Écrivez votre question ici..."
+                   onAction="#onEnvoyer" HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="btnEnvoyer" styleClass="chat-btn-send"
+                text="Envoyer" onAction="#onEnvoyer"/>
+
+        <Button styleClass="btn-secondary" style="-fx-padding: 12 16;"
+                text="&#xE74D;" onAction="#onClear">
+            <font><Font name="Segoe MDL2 Assets" size="14.0"/></font>
+        </Button>
+    </HBox>
+</VBox>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.*?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.quizassistant_python.controller.LoginController"
+      styleClass="root-container"
+      prefWidth="1100" prefHeight="620">
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!--  PANNEAU GAUCHE  — branding                               -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <VBox styleClass="left-panel" alignment="CENTER" HBox.hgrow="ALWAYS">
+
+        <!-- Logo Python SVG inline via WebView remplacé par un StackPane stylisé -->
+        <StackPane styleClass="logo-wrapper">
+            <!-- Hexagone Python bleu (cercle stylisé avec CSS) -->
+            <VBox alignment="CENTER" styleClass="python-logo-box">
+                <!-- Lettre Python en SVG-like ASCII art via Label -->
+                <Label styleClass="python-logo-label" text="🐍"/>
+            </VBox>
+        </StackPane>
+
+        <VBox alignment="CENTER" spacing="4">
+            <Label styleClass="brand-title"    text="Quiz Assistant"/>
+            <Label styleClass="brand-edition"  text="Édition Premium Soft Light"/>
+            <Label styleClass="brand-subtitle"
+                   text="Une application moderne et hautement interactive pour votre&#10;apprentissage de la programmation Python"
+                   wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+
+        <!-- Stats -->
+        <HBox styleClass="stats-row" alignment="CENTER" spacing="40">
+            <VBox alignment="CENTER">
+                <Label styleClass="stat-number" text="12+"/>
+                <Label styleClass="stat-label"  text="Cours"/>
+            </VBox>
+            <VBox alignment="CENTER">
+                <Label styleClass="stat-number" text="100+"/>
+                <Label styleClass="stat-label"  text="Quiz"/>
+            </VBox>
+            <VBox alignment="CENTER">
+                <Label styleClass="stat-number" text="24/7"/>
+                <Label styleClass="stat-label"  text="Assistant IA"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!--  PANNEAU DROIT  — formulaires                             -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <VBox styleClass="right-panel" alignment="TOP_CENTER" spacing="0" prefWidth="500">
+
+        <!-- Bouton retour accueil -->
+        <HBox styleClass="back-bar" alignment="CENTER_LEFT">
+            <Button styleClass="btn-back-home" text="← Accueil"
+                    onAction="#retourAccueil"/>
+        </HBox>
+
+        <!-- Tabs -->
+        <HBox styleClass="tab-bar" alignment="CENTER" spacing="0">
+            <Button fx:id="btnTabLogin"        styleClass="tab-btn,login-tab-active"
+                    text="→  Connexion"        onAction="#showLogin"
+                    maxWidth="Infinity"        HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnTabInscription"  styleClass="tab-btn"
+                    text="👤  Inscription"     onAction="#showInscription"
+                    maxWidth="Infinity"        HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <!-- ── LOGIN BOX ──────────────────────────────────────── -->
+        <VBox fx:id="loginBox" styleClass="form-box" spacing="16">
+            <Label styleClass="form-title"    text="Bon retour !"/>
+            <Label styleClass="form-subtitle" text="Connectez-vous pour continuer votre apprentissage"/>
+
+            <!-- Email -->
+            <VBox spacing="6">
+                <Label styleClass="field-label" text="Email"/>
+                <HBox styleClass="input-wrapper">
+                    <Label styleClass="input-icon" text="✉"/>
+                    <TextField fx:id="loginEmail"
+                               styleClass="input-field"
+                               promptText="votre@email.com"
+                               HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <!-- Mot de passe -->
+            <VBox spacing="6">
+                <Label styleClass="field-label" text="Mot de passe"/>
+                <HBox styleClass="input-wrapper">
+                    <Label styleClass="input-icon" text="🔒"/>
+                    <PasswordField fx:id="loginPassword"
+                                   styleClass="input-field"
+                                   promptText="••••••••"
+                                   HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="loginPasswordVisible"
+                               styleClass="input-field"
+                               visible="false" managed="false"
+                               HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnToggleLogin" styleClass="toggle-eye-btn"
+                            text="👁" onAction="#toggleLoginPassword"/>
+                </HBox>
+            </VBox>
+
+
+            <!-- Error -->
+            <Label fx:id="loginError" styleClass="error-label" text="" wrapText="true"/>
+
+            <!-- Bouton -->
+            <Button styleClass="btn-primary" text="Se connecter"
+                    onAction="#onLogin" maxWidth="Infinity"/>
+
+            <Label styleClass="terms-label"
+                   text="En vous connectant, vous acceptez nos conditions d'utilisation"
+                   wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+
+        <!-- ── INSCRIPTION BOX ────────────────────────────────── -->
+        <VBox fx:id="inscriptionBox" styleClass="form-box" spacing="14"
+              visible="false" managed="false">
+            <Label styleClass="form-title"    text="Créer un compte"/>
+            <Label styleClass="form-subtitle" text="Rejoignez des milliers d'apprenants Python"/>
+
+            <!-- Prénom / Nom -->
+            <HBox spacing="12">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label styleClass="field-label" text="Prénom"/>
+                    <HBox styleClass="input-wrapper">
+                        <TextField fx:id="inscPrenom" styleClass="input-field"
+                                   promptText="Prénom" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label styleClass="field-label" text="Nom"/>
+                    <HBox styleClass="input-wrapper">
+                        <TextField fx:id="inscNom" styleClass="input-field"
+                                   promptText="Nom" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- Email -->
+            <VBox spacing="6">
+                <Label styleClass="field-label" text="Email"/>
+                <HBox styleClass="input-wrapper">
+                    <Label styleClass="input-icon" text="✉"/>
+                    <TextField fx:id="inscEmail" styleClass="input-field"
+                               promptText="votre@email.com" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <!-- Mot de passe -->
+            <VBox spacing="6">
+                <Label styleClass="field-label" text="Mot de passe"/>
+                <HBox styleClass="input-wrapper">
+                    <Label styleClass="input-icon" text="🔒"/>
+                    <PasswordField fx:id="inscPassword" styleClass="input-field"
+                                   promptText="••••••••" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="inscPasswordVisible" styleClass="input-field"
+                               visible="false" managed="false" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnToggleInsc" styleClass="toggle-eye-btn"
+                            text="👁" onAction="#toggleInscPassword"/>
+                </HBox>
+            </VBox>
+
+            <!-- Confirmer -->
+            <VBox spacing="6">
+                <Label styleClass="field-label" text="Confirmer le mot de passe"/>
+                <HBox styleClass="input-wrapper">
+                    <Label styleClass="input-icon" text="🔒"/>
+                    <PasswordField fx:id="inscConfirm" styleClass="input-field"
+                                   promptText="••••••••" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="inscConfirmVisible" styleClass="input-field"
+                               visible="false" managed="false" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnToggleConfirm" styleClass="toggle-eye-btn"
+                            text="👁" onAction="#toggleConfirmPassword"/>
+                </HBox>
+            </VBox>
+
+            <!-- Messages -->
+            <Label fx:id="inscError"   styleClass="error-label"   text="" wrapText="true"/>
+            <Label fx:id="inscSuccess" styleClass="success-label" text="" wrapText="true"/>
+
+            <!-- Bouton -->
+            <Button styleClass="btn-primary" text="Créer mon compte"
+                    onAction="#onInscrire" maxWidth="Infinity"/>
+
+            <Label styleClass="terms-label"
+                   text="En vous inscrivant, vous acceptez nos conditions d'utilisation"
+                   wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+
+    </VBox>
+</HBox>

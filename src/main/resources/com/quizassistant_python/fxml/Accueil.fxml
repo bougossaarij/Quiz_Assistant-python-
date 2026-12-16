@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.quizassistant_python.controller.AccueilController"
+      spacing="0"
+      styleClass="accueil-root"
+      stylesheets="@../css/style.css">
+
+    <!-- ══ NAVBAR ═══════════════════════════════════════════════════ -->
+    <HBox styleClass="accueil-navbar" alignment="CENTER_LEFT" spacing="14">
+        <padding><Insets top="14" right="32" bottom="14" left="24"/></padding>
+
+        <!-- Logo badge + brand -->
+        <StackPane styleClass="accueil-logo-badge">
+            <Label text="🐍" styleClass="accueil-logo-snake"/>
+        </StackPane>
+        <VBox spacing="1">
+            <Label text="Quiz Assistant" styleClass="accueil-nav-brand"/>
+            <Label text="Python Edition" styleClass="accueil-nav-tagline"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Se connecter →" styleClass="btn-login-nav" onAction="#onSeConnecter"/>
+    </HBox>
+
+    <!-- ══ HERO SECTION ═════════════════════════════════════════════ -->
+    <VBox styleClass="accueil-hero" alignment="CENTER" spacing="0" VBox.vgrow="ALWAYS">
+        <padding><Insets top="52" right="80" bottom="44" left="80"/></padding>
+
+        <!-- Badge pill -->
+        <HBox alignment="CENTER">
+            <HBox styleClass="accueil-hero-badge" alignment="CENTER" spacing="8">
+                <Label text="✨" styleClass="accueil-badge-star"/>
+                <Label text="Nouveau  —  Assistant IA intégré" styleClass="accueil-badge-text"/>
+            </HBox>
+        </HBox>
+
+        <!-- Hero title -->
+        <Label text="Maîtrisez Python," styleClass="accueil-hero-title" wrapText="true">
+        </Label>
+        <!-- Hero subtitle -->
+        <Label text="Apprenez, testez et progressez avec des cours structurés,&#10;des quiz interactifs et un assistant IA disponible 24h/24."
+               styleClass="accueil-hero-subtitle" wrapText="true">
+            <VBox.margin><Insets top="18" bottom="36"/></VBox.margin>
+        </Label>
+
+        <!-- CTA buttons row -->
+        <HBox spacing="14" alignment="CENTER">
+            <Button text="🚀  Commencer gratuitement" styleClass="btn-cta-primary"
+                    onAction="#onSeConnecter"/>
+        </HBox>
+
+
+        <!-- ── Feature cards ─────────────────────────────────────── -->
+        <HBox spacing="20" alignment="CENTER">
+            <VBox.margin><Insets top="52" bottom="8"/></VBox.margin>
+
+            <!-- Card: Cours -->
+            <VBox styleClass="accueil-card, accueil-card-blue"
+                  spacing="14" alignment="TOP_LEFT"
+                  onMouseClicked="#onCours">
+                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+                <StackPane styleClass="accueil-card-icon-wrap, accueil-card-icon-blue">
+                    <Label text="📖" styleClass="accueil-card-icon"/>
+                </StackPane>
+
+                <VBox spacing="6">
+                    <Label text="Mes Cours" styleClass="accueil-card-title"/>
+                    <Label text="Variables · Fonctions · POO · Collections"
+                           styleClass="accueil-card-tags" wrapText="true"/>
+                    <Label text="Cours structurés avec exemples interactifs et explications claires."
+                           styleClass="accueil-card-desc" wrapText="true"/>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <HBox styleClass="accueil-card-footer" alignment="CENTER_LEFT" spacing="6">
+                    <Label text="Accéder aux cours" styleClass="accueil-card-link"/>
+                    <Label text="→" styleClass="accueil-card-arrow"/>
+                </HBox>
+            </VBox>
+
+            <!-- Card: Quiz -->
+            <VBox styleClass="accueil-card, accueil-card-green"
+                  spacing="14" alignment="TOP_LEFT"
+                  onMouseClicked="#onQuiz">
+                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+                <StackPane styleClass="accueil-card-icon-wrap, accueil-card-icon-green">
+                    <Label text="🧠" styleClass="accueil-card-icon"/>
+                </StackPane>
+
+                <VBox spacing="6">
+                    <Label text="Quiz Interactifs" styleClass="accueil-card-title"/>
+                    <Label text="QCM · Vrai/Faux · Complétion de code"
+                           styleClass="accueil-card-tags" wrapText="true"/>
+                    <Label text="Testez vos connaissances et obtenez un score détaillé instantanément."
+                           styleClass="accueil-card-desc" wrapText="true"/>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <HBox styleClass="accueil-card-footer" alignment="CENTER_LEFT" spacing="6">
+                    <Label text="Démarrer un quiz" styleClass="accueil-card-link"/>
+                    <Label text="→" styleClass="accueil-card-arrow"/>
+                </HBox>
+            </VBox>
+
+            <!-- Card: Chatbot (featured) -->
+            <VBox styleClass="accueil-card, accueil-card-purple, accueil-card-featured"
+                  spacing="14" alignment="TOP_LEFT"
+                  onMouseClicked="#onChatbot">
+                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+                <!-- Featured badge -->
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="✦  Nouveau" styleClass="accueil-featured-badge"/>
+                </HBox>
+
+                <StackPane styleClass="accueil-card-icon-wrap, accueil-card-icon-purple">
+                    <Label text="🤖" styleClass="accueil-card-icon"/>
+                </StackPane>
+
+                <VBox spacing="6">
+                    <Label text="Assistant IA" styleClass="accueil-card-title"/>
+                    <Label text="Explications · Débogage · Exemples"
+                           styleClass="accueil-card-tags" wrapText="true"/>
+                    <Label text="Posez vos questions Python à un assistant spécialisé, disponible à tout moment."
+                           styleClass="accueil-card-desc" wrapText="true"/>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <HBox styleClass="accueil-card-footer" alignment="CENTER_LEFT" spacing="6">
+                    <Label text="Parler à l'IA" styleClass="accueil-card-link"/>
+                    <Label text="→" styleClass="accueil-card-arrow"/>
+                </HBox>
+            </VBox>
+
+        </HBox>
+
+        <!-- Bottom note -->
+        <Label text="🔒  Connexion requise pour accéder aux fonctionnalités"
+               styleClass="accueil-bottom-note">
+            <VBox.margin><Insets top="28"/></VBox.margin>
+        </Label>
+
+    </VBox>
+</VBox>
